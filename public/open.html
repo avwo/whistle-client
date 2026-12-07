@@ -50,19 +50,23 @@
       <a href="/cgi-bin/rootca">Download RootCA</a>
     </p>
     <script>
+      var PAGE_RE = /#(network|rules|values|plugins)/;
       var IMPORT_URL_RE = /[?&#]data(?:_url|Url)=([^&#]+)(?:&|#|$)/;
       function getDataUrl() {
         var result = IMPORT_URL_RE.exec(location.href);
         return result && result[1];
       }
-      var url = getDataUrl();
-      if (url) {
-        url = 'whistle://client?dataUrl=' + url;
-        location.href = url;
-        document.querySelector('#clientUrl').href = url;
+      var page = PAGE_RE.exec(location.hash);
+      var clientUrl = 'whistle://client';
+      var dataUrl = getDataUrl();
+      page = page ? 'page=' + page[1] : '';
+      if (dataUrl) {
+        clientUrl += '?dataUrl=' + dataUrl + (page ? '&' + page : '');
       } else {
-        location.href = 'whistle://client';
+        clientUrl += (page ? '?' + page : '');
       }
+      location.href = clientUrl;
+      document.querySelector('#clientUrl').href = clientUrl;
     </script>
   </body>
 </html>
