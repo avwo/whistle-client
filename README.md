@@ -68,7 +68,62 @@
 - Intel/AMD 64位（x86_64）：[Whistle-vx.y.z-linux-x86_64.AppImage](https://github.com/avwo/whistle-client/releases) 
 - ARM 64位（arm64）：[Whistle-vx.y.z-linux-arm64.AppImage](https://github.com/avwo/whistle-client/releases) 
 
-安装方法参考：https://zhuanlan.zhihu.com/p/517734580
+以下是为你的 `README.md` 补充的 **Linux（通过 AppImageLauncher 集成）** 章节。你可以直接将这段内容插入到原文的 `<details>` 标签内，或作为独立小节放在 Linux 安装部分之后。
+
+---
+
+#### 通过 AppImageLauncher 集成到 Linux 系统（推荐）
+
+AppImage 文件本身无需安装即可运行，但它不会自动出现在系统的应用程序菜单中。使用 **AppImageLauncher** 可以将 Whistle 的 AppImage 文件自动移动到统一目录（默认 `~/Applications`），创建桌面快捷方式与菜单项，并提供右键“更新 / 移除”等原生应用般的体验。
+
+##### 1. 安装 AppImageLauncher
+
+**Ubuntu / Debian**：添加 PPA 并安装：
+
+```bash
+sudo add-apt-repository ppa:appimagelauncher-team/stable
+sudo apt update
+sudo apt install appimagelauncher
+```
+
+**Fedora**：从 [AppImageLauncher Releases](https://github.com/TheAssassin/AppImageLauncher/releases) 下载对应的 `.rpm` 包，然后使用 `dnf` 安装：
+
+```bash
+sudo dnf install ./appimagelauncher-*.rpm
+```
+
+> 安装 AppImageLauncher 后，首次双击任何 AppImage 时，系统可能会弹窗询问是否将其设为 AppImage 文件的默认处理程序，选择“是”即可。
+
+##### 2. 集成 Whistle AppImage
+
+下载 Whistle 的 `.AppImage` 文件后，为其添加可执行权限（如果文件管理器没有自动完成这一步）：
+
+```bash
+chmod +x Whistle-*.AppImage
+```
+
+然后通过以下任一方式触发集成：
+
+- **方式一（图形化）** ：在文件管理器中右键点击 `.AppImage` 文件 → **“Open with AppImageLauncher”**，或直接双击文件。在弹出的窗口中选择 **“Integrate and run”**。
+- **方式二（命令行）** ：在终端中执行：
+
+  ```bash
+  ail-cli integrate ./Whistle-*.AppImage
+  ```
+
+AppImageLauncher 会自动将文件移动到 `~/Applications/`，并注册菜单项与图标。
+
+##### 3. 集成后的使用与维护
+
+集成完成后，你可以像普通应用一样从系统应用菜单中搜索并启动 Whistle。右键点击菜单中的 Whistle 图标，通常可以找到“Remove from system”或类似选项，用于彻底移除集成（删除文件及菜单项）。当需要更新 Whistle 时，下载新版 AppImage 后再次执行集成操作，AppImageLauncher 会提示替换旧版本。
+
+##### 4. 注意事项
+
+- Whistle AppImage 依赖系统的 **glibc 2.25 或更高版本**。Fedora 与 Ubuntu 的近期版本均满足此要求。
+- 若 AppImage 无法启动，请确保系统已安装 `libfuse2`（Ubuntu/Debian：`sudo apt install libfuse2`；Fedora 通常已包含 FUSE 支持）。
+- 通过 AppImageLauncher 集成后，Whistle 的数据存储目录默认为客户端的独立目录。如需沿用命令行版本的数据，仍需在客户端 **Proxy Settings** 中勾选 `Use whistle's default storage directory`，并确保命令行版本已停止运行，避免配置冲突。
+
+> 其它安装方法参考：https://zhuanlan.zhihu.com/p/517734580
 </details>
 
 # 用法
