@@ -62,7 +62,7 @@
       ]
     },
     "win": {
-      "icon": "public/whistle.png",
+      "icon": "public/icons/1024x1024.png",
       "target": "nsis",
       "fileAssociations": [
         {
