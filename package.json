@@ -74,7 +74,6 @@
     },
     "linux": {
       "category": "Development",
-      "syncDesktopName": true,
       "icon": "public/icons",
       "target": [
         {
@@ -104,7 +103,7 @@
   },
   "devDependencies": {
     "electron": "^45.2.3",
-    "electron-builder": "^26.18.0",
+    "electron-builder": "^24.13.3",
     "eslint": "^8.45.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-plugin-import": "^2.27.5",
